@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For HER_NAME</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #1e1e1e, #2c2c2c, #111111, #333333);
+      background-size: 400% 400%;
+      animation: gradientMove 8s ease infinite;
+      color: white;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    #name {
+      font-size: 42px;
+      font-weight: bold;
+      opacity: 0;
+      text-shadow: 0 0 20px #00f2ff;
+      transition: opacity 1.5s ease;
+    }
+
+    #imageContainer {
+      margin-top: 30px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1.5s ease;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Analyzing beauty levels...</h1>
+  <div id="name"></div>
+
+  <div id="imageContainer">
+    <img src="her.jpg">
+  </div>
+
+  <script>
+    const nameText = "HER_NAME";
+    const nameElement = document.getElementById("name");
+    let i = 0;
+
+    function typeName() {
+      if (i < nameText.length) {
+        nameElement.innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeName, 150);
+      } else {
+        setTimeout(showFinal, 500);
+      }
+    }
+
+    function showFinal() {
+      nameElement.style.opacity = "1";
+      document.getElementById("imageContainer").style.opacity = "1";
+      document.getElementById("imageContainer").style.transform = "scale(1)";
+    }
+
+    setTimeout(typeName, 1500);
+  </script>
+
+</body>
+</html>
